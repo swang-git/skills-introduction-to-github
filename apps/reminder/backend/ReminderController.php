@@ -188,7 +188,8 @@ class ReminderController extends Controller
 		else if ($dueInDays == 1) $d->due_in= "明 天";
 		else if ($dueInDays == 0) $d->due_in = "今 天";
 		else if ($dueInDays < 0) $d->due_in= "过  期";
-		else if ($dueInDays > 2 and $dueInDays < 10) $d->due_in = "0" . $dueInDays ." 天";
+		// else if ($dueInDays > 2 and $dueInDays < 10) $d->due_in = "0" . $dueInDays ." 天";
+		else if ($dueInDays > 2 and $dueInDays < 10) $d->due_in = "${dueInDays} 天";
 		else $d->due_in = $dueInDays . "  天";
 		if ($d->recursive === 0 or $d->recursive == null) $d->recursive = null;
 		else if ($d->recursive < 10) $d->recursive = "00" . $d->recursive;
