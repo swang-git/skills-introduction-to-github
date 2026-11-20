@@ -34,8 +34,9 @@
     <RoundButton size="20px" icon="logout" colr="blue-10" clas="q-ma-xs" ttip='JZsAdmin Logout' @click="logout()" v-else-if="JZsAdmin" />
     <RoundButton size="20px" icon="W" clas="q-ma-xs q-pb-sm" colr="amber-10"   ttip="device detect" @click="showDeviceType" />
     <RoundButton size="20px" icon="question_mark" colr="blue-10" clas="q-ma-xs" ttip='App Details for Each Button' @click="opened=!opened" />
+    <RoundButton size="20px" icon="home" colr="green-10" clas="q-ma-xs" ttip='Go to Apps' @click="openApp('/apps/watcher/')" />
     <!-- <q-btn size="20px" round glossy icon="info" class="q-ma-xs" color="green-10" ttip='System Information' @click="showSysInfo" /> -->
-    <q-btn size="20px" round glossy :icon="compVer" class="q-ma-xs q-pb-sm" color="green-10" ttip='System Information' @click="showSysInfo" />
+    <q-btn size="20px" round glossy :icon="compVer" class="q-ma-xs q-pb-sm" color="blue-10" ttip='System Information' @click="showSysInfo" />
       <!-- <b style="margin-top:-21px" class="text-cyan-2 text-h6">{{ compVer }}</b>
     </q-btn> -->
   </q-card-actions>
@@ -141,6 +142,15 @@
             <q-item-label caption>Show holidays for chosen year</q-item-label>
           </q-item-section>
         </q-item>
+        <q-item>
+          <q-item-section avatar>
+            <RoundButton icon="home" colr="green" clas="q-ma-xs q-pb-xs" ttip="go to apps" @click="openApp('/apps/watcher')" />
+          </q-item-section>
+          <q-item-section class="cursor-pointer" @click="openApp('/apps/watcher')">
+            <q-item-label class="text-h6">go to apps/watcher</q-item-label>
+            <q-item-label caption>go to apps/watcher</q-item-label>
+          </q-item-section>
+        </q-item>
         <q-item v-if="JZsAdmin">
           <q-item-section avatar>
             <RoundButton icon="monitor" colr="green" clas="q-ma-xs q-pb-sm" ttip="Log Page" @click="openApp('LoadLogPage')" />
@@ -243,9 +253,9 @@ function getPlayerCount () {
   gaxios(path)
 }
 function openApp(app) {
-  emitter.emit('app-path', app)
-  router.push({ path:app })
-  // window.location.href = app
+  // emitter.emit('app-path', app)
+  // router.push({ path:app })
+  window.location.href = app
 }
 //emitter.on('golf-logout', () => golfUserType.value = null)
 function logout () {
