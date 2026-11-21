@@ -34,7 +34,7 @@
     <RoundButton size="20px" icon="logout" colr="blue-10" clas="q-ma-xs" ttip='JZsAdmin Logout' @click="logout()" v-else-if="JZsAdmin" />
     <RoundButton size="20px" icon="W" clas="q-ma-xs q-pb-sm" colr="amber-10"   ttip="device detect" @click="showDeviceType" />
     <RoundButton size="20px" icon="question_mark" colr="blue-10" clas="q-ma-xs" ttip='App Details for Each Button' @click="opened=!opened" />
-    <RoundButton size="20px" icon="home" colr="green-10" clas="q-ma-xs" ttip='Go to Apps' @click="openApp('/apps/watcher/')" />
+    <RoundButton size="20px" icon="home" colr="green-10" clas="q-ma-xs" ttip='Go to Apps' @click="openApp('/arts')" />
     <!-- <q-btn size="20px" round glossy icon="info" class="q-ma-xs" color="green-10" ttip='System Information' @click="showSysInfo" /> -->
     <q-btn size="20px" round glossy :icon="compVer" class="q-ma-xs q-pb-sm" color="blue-10" ttip='System Information' @click="showSysInfo" />
       <!-- <b style="margin-top:-21px" class="text-cyan-2 text-h6">{{ compVer }}</b>
@@ -144,11 +144,11 @@
         </q-item>
         <q-item>
           <q-item-section avatar>
-            <RoundButton icon="home" colr="green" clas="q-ma-xs q-pb-xs" ttip="go to apps" @click="openApp('/apps/watcher')" />
+            <RoundButton icon="home" colr="green" clas="q-ma-xs q-pb-xs" ttip="go to apps" @click="openApp('/arts')" />
           </q-item-section>
-          <q-item-section class="cursor-pointer" @click="openApp('/apps/watcher')">
-            <q-item-label class="text-h6">go to apps/watcher</q-item-label>
-            <q-item-label caption>go to apps/watcher</q-item-label>
+          <q-item-section class="cursor-pointer" @click="openApp('/arts')">
+            <q-item-label class="text-h6">go to arts</q-item-label>
+            <q-item-label caption>go to arts</q-item-label>
           </q-item-section>
         </q-item>
         <q-item v-if="JZsAdmin">
