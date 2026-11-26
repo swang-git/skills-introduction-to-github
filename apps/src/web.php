@@ -13,6 +13,11 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+Route::get('/phpver', function () {
+    echo phpversion();
+});
+
+
 //Route::get('/drawings', [DrawingController::class, 'index']);
 
 // Route::view('/apps/watcher', 'apps/watcher')->middleware('auth');
