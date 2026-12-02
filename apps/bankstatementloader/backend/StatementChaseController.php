@@ -83,7 +83,8 @@ class StatementChaseController extends Controller {
     if (isset($sec_map[$line])) return $sec_map[$line];
     return $section;
   }
-  private function getSavingsData($lines) { Log::info("getSavingsData");
+  private function getSavingsData($lines) { Log::info("-CK-getSavingsData[". count($lines) . "]");
+    // foreach($lines as $line) print("[$line]");
     $nos = $this->nos;
     $act = [];
     $sav = ['act' => $act, 'nos' => $nos];
@@ -167,14 +168,17 @@ class StatementChaseController extends Controller {
       } else if ($section == 'chase_checking' and preg_match($wpatt, $line)) {
         preg_match($wpatt, $line, $m);
         $chk['withdrawals'] = trim($this->cleanMoney($m[1]), '-');
+        // Log::info("===LINE=== $i [$line] section=[$section]", $chk);
       } else if ($section == 'chase_checking' and preg_match($epatt, $line)) {
         preg_match($epatt, $line, $m);
         $chk['end_balance'] = $this->cleanMoney($m[1]);
-       } else if ($section == 'chase_checking' and preg_match($note1, $line)) {
+        // Log::info("===LINE=== $i [$line] section=[$section]", $chk);
+      } else if ($section == 'chase_checking' and preg_match($note1, $line)) {
         preg_match($note1, $line, $m);
         $note = 'chk: '.$m[1];
         $amnt = $m[2];
         $this->nos[] = [$note, $amnt];
+        // Log::info("===LINE=== $i [$line] section=[$section]", $this->nos);
       } else if ($section == 'chase_checking' and preg_match($note2, $line)) {
         preg_match($note2, $line, $m);
         $note = 'chk: '.$m[1];
@@ -185,20 +189,37 @@ class StatementChaseController extends Controller {
         $note = 'chk: '.$m[1];
         $amnt = $m[2];
         $this->nos[] = [$note, $amnt];
+        // Log::info("===LINE=== $i [$line] section=[$section]", $this->nos);
       } else if ($section == 'chase_checking' and preg_match('/\d\d\/\d\d(.*)/', $line)) {
         $patt = '#^(\d{2}/\d{2})\s+(.*?)\s+([+-]?\d{1,3}(?:,\d{3})*\.\d\d)\s+([+-]?\d{1,3}(?:,\d{3})*\.\d\d)$#x'; // no change for # x
-        preg_match($patt, $line, $m);
-        $date = $m[1];
-        $desc = $m[2];
-        $amnt = $this->cleanMoney($m[3]);
-        $balc = $this->cleanMoney($m[4]);
-        $act[] = [$date, $desc, $amnt, $balc];
-        // Log::info("===== chk nos $section", $this->nos);
+        $match = preg_match($patt, $line, $m);
+        if ($match) {
+          $date = $m[1];
+          $desc = $m[2];
+          $amnt = $this->cleanMoney($m[3]);
+          $balc = $this->cleanMoney($m[4]);
+          $act[] = [$date, $desc, $amnt, $balc];
+          Log::info("==AA== chk nos line $i $section date=[$date] desc[$desc] amnt=[$amnt] balc=[$balc]");
+        } else {
+          $linx = $lines[$i + 1];
+          if ($linx == '*end*transaction detail') {
+            $line = $line .' '. $lines[$i + 2];
+            $match = preg_match($patt, $line, $m);
+            $date = $m[1];
+            $desc = $m[2];
+            $amnt = $this->cleanMoney($m[3]);
+            $balc = $this->cleanMoney($m[4]);
+            $act[] = [$date, $desc, $amnt, $balc];
+            Log::info("==CC== chk nos line $i $section date=[$date] desc[$desc] amnt=[$amnt] balc=[$balc]");
+          }
+        }
+        // return $chk;
       } else if ($section == 'chase_savings') {
         $chk['act'] = $act;
         break;
       }
     }
+    Log::info("===XXX=== chk", $chk);
     return $chk;
   }
   public function loadMonthlyStatement($ymon) { Log:info("loadMonthlyStatementon");
@@ -216,11 +237,13 @@ class StatementChaseController extends Controller {
     } catch(Excption $e) {
       Log::info("ParsePDF Failed $e.error()");
     }
-
+      
     $filename = "Chase_monthly_statement_$ymon";
     $this->writeToTempFile($filename, $lines);
     $assets = $this->getAssets($lines, $ymon);
     $chk = $this->getCheckingData($lines);
+    // Log::info("===X=X===ParsePDF parsed lines", $lines);
+    // Log::info("===XXX=== chk", $chk);
     $sav = $this->getSavingsData($lines);
     Log::info('ASSETS:', $assets);
     Log::info('CHK:', $chk);
