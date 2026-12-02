@@ -386,14 +386,16 @@ trait RothActivityTrait {
           $amnt = $this->cleanMoney($lines[$ni + 5]);
         }
       } else if (self::$actvFlag == 'Hsa Debit Card Activity' and preg_match('/^\d\d\/\d\d$/', $line) and preg_match('/^\d\d\/\d\d$/', $lines[$i + 1])) {
-        Log::info("--XXXX actvFlg-- " . self::$actvFlag);
+        Log::info("==HSA== actvFlg:" . self::$actvFlag);
         $date = $lines[$i + 1];
         $secs = "CardSp";
         $desc = $lines[$i + 2] .' '. $lines[$i + 3] .' '. $lines[$i + 4];
         $quan = '-';
         $pric = '-';
-        $addline  = 8;
-        if ($lines[$i + 2] == "COSTCO") $addline = 9;
+        // $addline  = 8;
+        // if ($lines[$i + 2] == "COSTCO") $addline = 9;
+        $addline  = 7;
+        if ($lines[$i + 2] == "CAPITAL") $addline = 8;
         $amnt = $this->cleanMoney($lines[$i + $addline]);
 
         $x = [
