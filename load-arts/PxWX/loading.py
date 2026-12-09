@@ -76,15 +76,15 @@ def get_artList(pre_sit, MAX_PAGES):
         soup = BeautifulSoup(page,  "html.parser")
         # print(soup.prettify())
 
-        uls = soup.findAll('div', class_='list')[0].findAll('ul')
+        uls = soup.find_all('div', class_='list')[0].find_all('ul')
         print(uls[0])
         idx = 0
         for ul in uls:
-            items = ul.findAll('li')
+            items = ul.find_all('li')
             # print(items)
             # sys.exit(0)
             for item in items:
-                tim = item.findAll('span')[0].getText()
+                tim = item.find_all('span')[0].getText()
                 # print('---- idx: %s tim: %s'%(idx, tim))
                 if tim == '0000-00-00': tim = '2020-03-19'
                 # print('----', tim, theday, item);print(time.strptime(tim, '%Y-%m-%d'), '<'); print(time.strptime(theday, '%Y/%m/%d'))
@@ -92,7 +92,7 @@ def get_artList(pre_sit, MAX_PAGES):
                 if time.strptime(tim, '%Y-%m-%d') < time.strptime(theday, '%Y/%m/%d'):
                     print('BREAK here for hitting prev day:', tim, theday)
                     return [artList, url]
-                ank = item.findAll('a', href=True)[0]
+                ank = item.find_all('a', href=True)[0]
                 lnk = bas_url + ank['href']
                 # tit = item.get_text()
                 tit = ank.get_text()
