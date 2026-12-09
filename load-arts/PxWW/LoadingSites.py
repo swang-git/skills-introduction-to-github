@@ -13,7 +13,8 @@ def getBreakingNews(urlbase, MAX_PAGES, idx, daList, tag, ymd, theday, prvday):
         # print(soup.prettify())
         # tab = soup.find('div', { "id": "newsList" })
         tab = soup.find('div', id='newsList')
-        trs = tab.find('table').findAll('tr')
+        # trs = tab.find('table').findAll('tr')
+        trs = tab.find('table').find_all('tr')
         for tr in trs:
             # print('tr[%s]'%tr)
             tds = tr.find_all('td')
