@@ -29,7 +29,9 @@ def getBreakingNews(urlbase, MAX_PAGES, idx, daList, tag, ymd, theday, prvday):
             if 'javascript' in lnk: continue
             # print('%s\t%s\t%s'%(tit, tim[0:10], lnk))
             print("-CK-BK create Art", idx, tim, lnk, ' -- ', tit)
-            if re.match('(.*)/(\d+)\.html', lnk) == None: continue
+            # if re.match('(.*)/(\d+)\.html', lnk) == None: continue
+            # if re.match('(.*)/([0-9]+)\.html', lnk) == None: continue
+            if re.match('(.*)/([0-9]+).html', lnk) == None: continue
             art = Art(idx, lnk, tag, ymd, tit, tim)
             if theday in tim: addDailyDatWW(art)  ## check date again
             idx += 1
@@ -57,7 +59,9 @@ def getHeadlineNews(urlbase, MAX_PAGES, idx, daList, tag, ymd, theday, prvday):
             if 'javascript' in lnk: continue
             # print('%s\t%s\t%s'%(tit, tim[0:10], lnk))
             print("-CK-HD create Art", idx, tim, lnk, ' -- ', tit)
-            if re.match('(.*)/(\d+)\.html', lnk) == None: continue
+            # if re.match('(.*)/(\d+)\.html', lnk) == None: continue
+            # if re.match('(.*)/([0-9]+)\.html', lnk) == None: continue
+            if re.match('(.*)/([0-9]+).html', lnk) == None: continue
             art = Art(idx, lnk, tag, ymd, tit, tim)
             if theday in tim: addDailyDatWW(art)  ## check date again
             idx += 1
