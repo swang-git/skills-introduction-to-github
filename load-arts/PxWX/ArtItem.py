@@ -240,9 +240,17 @@ class Art:
             # You might also get an AttributeError if tmx[0] existed, but didn't have .get_text()
             print("Caught AttributeError: The item existed, but it was the wrong type.")
         # Continue running cleanup code here regardless of success or failure
-        aut = self.soup.find_all('span', { 'itemprop': 'author' })[0].get_text()
-        self.aut = aut.strip()
-        # self.art = self.soup.find_all('div', class_='article')[0]
+        try:
+            aut = self.soup.find_all('span', { 'itemprop': 'author' })[0].get_text()
+            self.aut = aut.strip()
+            # self.art = self.soup.find_all('div', class_='article')[0]
+        except IndexError:
+            # If the specific error occurs (IndexError), we know the list was empty.
+            print("Caught IndexError: The list was empty.")
+        except AttributeError:
+            # You might also get an AttributeError if tmx[0] existed, but didn't have .get_text()
+            print("Caught AttributeError: The item existed, but it was the wrong type.")
+        # Continue running cleanup code here regardless of success or failure
         self.art = self.soup.find('article', class_='article')
         self.process_img()
         self.process_vdo()
