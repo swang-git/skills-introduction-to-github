@@ -218,7 +218,7 @@ class Art:
     def getArt(self):
         trycnt = 1
         self.soup = self.getUrlContent(trycnt, self.lnk)
-        isEmpty = len(self.soup.prettify()) == 0
+        isEmpty = self.soup == None or len(self.soup.prettify()) == 0
         if isEmpty:
             # time.sleep(3.5)
             trycnt += 1
