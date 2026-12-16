@@ -13,7 +13,8 @@ target_file=/home/swang/bak/db/dumpz_${dd}_${db}.sql.gz
 
 echo dumping database $target_file $argv
 
-mysqldump -B $db --routines -pYbsjll11 | gzip > $target_file &
+mariadb-dump -B $db --routines -pYbsjll11 | gzip > $target_file &
+# mysqldump -B $db --routines -pYbsjll11 | gzip > $target_file &
 #mysqldump -uswang -pVVKKll11## -B $db --routines | gzip > $target_file &
 # if [ $db = "golf" ]; then
 #   mysqldump -uswang -pVVKKll11## -B $db --skip-comments --skip-opt --complete-insert --add-drop-table | gzip > $target_file & // dump file too big
@@ -29,7 +30,12 @@ mysqldump -B $db --routines -pYbsjll11 | gzip > $target_file &
 # mysqldump golf alias_handicap_view -uswang -pVVKKll11##|mysql -B golf_dev -pVVKKll11##
 # mysqldump golf match_player_handicaps_view -uswang -pVVKKll11##|mysql -B golf_dev -pVVKKll11##
 
-if [ $db == "golf" ]; then
-   mariadb-dump -uswang -pYbsjll11 -B $db --routines | mariadb -uswang -pYbsjll11 -hmacmini
-fi
+macmIP=`cat /tmp/macminiIP.txt`
+# if [ $db == "golf" ]; then
+#    mariadb-dump -uswang -pYbsjll11 -B $db --routines | mariadb -uswang -pYbsjll11 -h$macmIP
+# fi
+
+# if [ $db == "prod" ]; then
+#    mariadb-dump -uswang -pYbsjll11 -B $db -h $macmIP --routines | mariadb -uswang -pYbsjll11
+# fi
 
